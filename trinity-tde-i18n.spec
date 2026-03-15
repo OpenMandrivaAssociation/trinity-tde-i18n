@@ -1,21 +1,17 @@
 %bcond clang 1
 
 # TDE variables
-%define tde_epoch 2
-%if "%{?tde_version}" == ""
-%define tde_version 14.1.5
-%endif
-%define pkg_rel 2
 %define tde_pkg tde-i18n
 %define tde_prefix /opt/trinity
+%define tarball_name %{tde_pkg}-trinity
+
 %undefine __brp_remove_la_files
 %define dont_remove_libtool_files 1
 %define _disable_rebuild_configure 1
-%define tarball_name %{tde_pkg}-trinity
 
 Name:           trinity-%{tde_pkg}
-Version:        %{tde_version}
-Release:        %{?!preversion:%{pkg_rel}}%{?preversion:0_%{preversion}}%{?dist}
+Version:        14.1.5
+Release:        3
 Summary:        Internationalization support for Trinity
 Group:          User Interface/Desktops
 URL:            http://www.trinitydesktop.org/
@@ -26,7 +22,7 @@ BuildArch:      noarch
 %define debug_package %{nil}
 %define __spec_install_post %{nil}
 AutoReq: no
-Source0:        https://mirror.ppa.trinitydesktop.org/trinity/releases/R%{tde_version}/main/core/%{tarball_name}-%{tde_version}%{?preversion:~%{preversion}}.tar.xz
+Source0:        https://mirror.ppa.trinitydesktop.org/trinity/releases/R%{version}/main/core/%{tarball_name}-%{version}.tar.xz
 Source1:	trinity_lang.macro
 # NOTE This load's the template macro definitions
 # NOTE which includes the _trinity_lang_template* macros use in this spec file
@@ -44,10 +40,10 @@ BuildOption:    -DBUILD_DOC=ON
 BuildOption:    -DBUILD_DATA=ON
 BuildOption:    -DBUILD_MESSAGES=ON
 
-BuildRequires:  trinity-tdelibs-devel >= %{tde_version}
+BuildRequires:  trinity-tdelibs-devel >= %{EVRD}
 BuildRequires:  findutils
 BuildRequires:  gettext
-BuildRequires:  trinity-tde-cmake >= %{tde_version}
+BuildRequires:  trinity-tde-cmake >= %{EVRD}
 
 %{!?with_clang:BuildRequires:    gcc-c++}
 
