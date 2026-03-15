@@ -40,10 +40,10 @@ BuildOption:    -DBUILD_DOC=ON
 BuildOption:    -DBUILD_DATA=ON
 BuildOption:    -DBUILD_MESSAGES=ON
 
-BuildRequires:  trinity-tdelibs-devel >= %{EVRD}
+BuildRequires:  trinity-tdelibs-devel >= %version
 BuildRequires:  findutils
 BuildRequires:  gettext
-BuildRequires:  trinity-tde-cmake >= %{EVRD}
+BuildRequires:  trinity-tde-cmake >= %version
 
 %{!?with_clang:BuildRequires:    gcc-c++}
 
