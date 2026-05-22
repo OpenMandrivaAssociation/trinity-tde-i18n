@@ -10,8 +10,8 @@
 %define _disable_rebuild_configure 1
 
 Name:           trinity-%{tde_pkg}
-Version:        14.1.5
-Release:        3
+Version:        14.1.6
+Release:        1
 Summary:        Internationalization support for Trinity
 Group:          User Interface/Desktops
 URL:            http://www.trinitydesktop.org/
@@ -19,8 +19,8 @@ License:        GPLv2+
 BuildArch:      noarch
 
 # Speed build options
-%define debug_package %{nil}
-%define __spec_install_post %{nil}
+%undefine debug_package
+%undefine __spec_install_post
 AutoReq: no
 Source0:        https://mirror.ppa.trinitydesktop.org/trinity/releases/R%{version}/main/core/%{tarball_name}-%{version}.tar.xz
 Source1:	trinity_lang.macro
@@ -92,6 +92,7 @@ This package contains %{summary}.
 %_trinity_lang_template Croatian hr
 %_trinity_lang_template Hungarian hu
 %_trinity_lang_template Indonesian id
+%_trinity_lang_template Interlingua ia
 %_trinity_lang_template Icelandic is
 %_trinity_lang_template Italian it
 %_trinity_lang_template Japanese ja

@@ -36,6 +36,7 @@ Hindi hi
 Croatian hr
 Hungarian hu
 Indonesian id
+Interlingua ia
 Icelandic is
 Italian it
 Japanese ja
